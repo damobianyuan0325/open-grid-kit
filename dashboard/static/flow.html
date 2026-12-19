@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title data-en="HYPE · Synthetic P&amp;L replay">HYPE · 虚构盈亏回放</title>
+    <link rel="stylesheet" href="/flow.css">
+    <script src="/flow.js" defer></script>
+  </head>
+  <body>
+    <noscript>请启用 JavaScript 查看回放。 Enable JavaScript to view the replay.</noscript>
+    <main class="ps-studio">
+      <header class="ps-head">
+        <div class="ps-brand">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+            <path d="M2 16 16 3 30 16 16 29Z" stroke="#5cf8d5" stroke-width="2"/>
+            <path d="M2 16 16 11 30 16 16 21Z" fill="#5cf8d5"/>
+            <path d="M16 3 11 16 16 29 21 16Z" fill="#5cf8d5" opacity=".65"/>
+          </svg>
+          HYPE <span>/ USDC</span>
+        </div>
+        <div class="ps-badge" data-en="Synthetic replay">纯虚构回放</div>
+        <nav class="ps-tools">
+          <a href="/flow?lang=en" class="ps-language" lang="en">EN</a>
+          <button type="button" hidden class="ps-full" aria-label="全屏" data-label="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+          </button>
+          <a class="ps-home" href="/" data-en="Dashboard ↗">返回看板 ↗</a>
+        </nav>
+      </header>
+      <section class="ps-arena">
+        <canvas class="ps-canvas" aria-hidden="true"></canvas>
+        <div class="ps-tag">
+          <span class="ps-market" data-en="Loading book">读取盘口中</span>
+          <span data-en="Read-only book · Separate from replay">只读盘口，与回放独立</span>
+        </div>
+        <section class="ps-book ps-bid">
+          <h2 data-en="Bids">买盘</h2>
+          <strong class="ps-best">—</strong>
+          <div class="ps-columns"><span data-en="Price · USDC">价格 · USDC</span><span data-en="Size · HYPE">数量 · HYPE</span></div>
+          <div class="ps-levels"></div>
+        </section>
+        <section class="ps-book ps-ask">
+          <h2 data-en="Asks">卖盘</h2>
+          <strong class="ps-best">—</strong>
+          <div class="ps-columns"><span data-en="Price · USDC">价格 · USDC</span><span data-en="Size · HYPE">数量 · HYPE</span></div>
+          <div class="ps-levels"></div>
+        </section>
+        <div class="ps-focus">
+          <div class="ps-kicker" data-en="Total P&amp;L · USDC">总盈亏 · USDC</div>
+          <strong class="ps-net">—</strong>
+          <span class="ps-delta">—</span>
+          <span class="ps-detail"></span>
+        </div>
+        <div class="ps-summary">
+          <div><span data-en="Realized · USDC">累计已实现 · USDC</span><b class="ps-realized">—</b></div>
+          <div><span data-en="Unrealized · USDC">浮动盈亏 · USDC</span><b class="ps-unrealized">—</b></div>
+        </div>
+        <nav class="ps-scenes" aria-label="切换动效" data-label="Choose effect">
+          <button type="button" data-fx="0" data-en="Auto">轮播</button>
+          <button type="button" data-fx="1" data-en="Prism">棱镜</button>
+          <button type="button" data-fx="2" data-en="Tiles">方阵</button>
+          <button type="button" data-fx="3" data-en="Meteors">流星雨</button>
+        </nav>
+      </section>
+      <footer class="ps-foot">
+        <div class="ps-gain"><span data-en="Gains · USDC">盈利合计 · USDC</span><b>—</b></div>
+        <div class="ps-controls">
+          <div class="ps-progress" data-en="Loading">读取中</div>
+          <div class="ps-row">
+            <button type="button" class="ps-replay" aria-label="从头重播" data-label="Replay" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></svg>
+            </button>
+            <button type="button" class="ps-pause" aria-label="暂停回放" data-label="Pause" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
+            </button>
+            <button type="button" class="ps-end" aria-label="跳至结尾" data-label="Skip to end" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l9 6-9 6zM18 6v12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="ps-loss"><span data-en="Losses · USDC">亏损合计 · USDC</span><b>—</b></div>
+      </footer>
+      <canvas class="ps-jets" aria-hidden="true"></canvas>
+    </main>
+  </body>
+</html>

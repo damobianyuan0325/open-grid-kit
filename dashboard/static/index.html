@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Open Grid Kit · HYPE / USDC</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+        <path d="M2 16 16 3 30 16 16 29Z" stroke="currentColor" stroke-width="2"/>
+        <path d="M2 16 16 11 30 16 16 21Z" fill="currentColor"/>
+        <path d="M16 3 11 16 16 29 21 16Z" fill="currentColor" opacity=".65"/>
+      </svg>
+      Open Grid Kit
+    </div>
+    <nav>
+      <button id="theme" data-en="Light">亮色</button>
+      <a id="language" href="/?lang=en" lang="en">EN</a>
+      <a class="primary" id="flow" href="/flow" data-en="Motion replay ↗">动效回放 ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请启用 JavaScript。 Please enable JavaScript.</noscript>
+  <div class="line heading">
+    <h1>HYPE <span>/ USDC</span></h1>
+    <div class="meta"><span id="source" role="status" data-en="Loading market">读取行情中</span><time id="stamp"></time></div>
+  </div>
+  <section class="market panel">
+    <div class="plot">
+      <div class="line">
+        <h2 data-en="Spot · 5 min">现货 · 5 分钟</h2>
+        <span data-en="Closed candles · UTC">已收盘 K 线 · UTC</span>
+      </div>
+      <div class="ticker"><b id="last">—</b> <span id="change"></span></div>
+      <div id="chart" role="img" aria-label="K 线图"></div>
+    </div>
+    <div class="depth">
+      <div class="line"><h2 data-en="Order book">盘口</h2><span>USDC · HYPE</span></div>
+      <div class="book">
+        <div><div class="line"><span class="pos" data-en="Bid">买价</span><span data-en="Size">数量</span></div><div id="bids"></div></div>
+        <div><div class="line"><span class="neg" data-en="Ask">卖价</span><span data-en="Size">数量</span></div><div id="asks"></div></div>
+      </div>
+    </div>
+  </section>
+  <div class="line heading">
+    <h2 class="title" data-en="Synthetic ledger">虚构账本</h2>
+    <span class="note" data-en="Manual orders · Independent of the chart">手工示例订单 · 与上方行情独立</span>
+  </div>
+  <section class="panel ledger">
+    <div class="track">
+      <button id="play" disabled data-en="Replay">回放</button>
+      <input type="range" id="step" min="0" max="0" value="0" disabled aria-label="回放进度">
+      <output id="frame" for="step">—</output>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="stats">
+      <div><span data-en="Equity · USDC">总资产 · USDC</span><b id="equity">—</b></div>
+      <div><span data-en="Net P&amp;L">总盈亏</span><b id="net">—</b></div>
+      <div><span data-en="Realized">已实现盈亏</span><b id="realized">—</b></div>
+      <div><span data-en="Unrealized">浮动盈亏</span><b id="unrealized">—</b></div>
+    </div>
+    <div class="summary">
+      <span><span data-en="Cash">现金</span> <b id="cash">—</b></span>
+      <span><span data-en="Position">持仓</span> <b id="position">—</b> HYPE</span>
+      <span><span data-en="Replay price">回放价格</span> <b id="price">—</b></span>
+      <span><span data-en="Fees paid">已付手续费</span> <b id="fees">—</b></span>
+    </div>
+    <div class="tables">
+      <div>
+        <h2><span data-en="Open orders">在挂订单</span> <small id="orderCount"></small></h2>
+        <table>
+          <thead><tr><th data-en="Side">方向</th><th data-en="Limit">限价</th><th data-en="Open · HYPE">剩余 · HYPE</th></tr></thead>
+          <tbody id="orders"></tbody>
+        </table>
+      </div>
+      <div>
+        <h2><span data-en="Fills">成交记录</span> <small id="fillCount"></small></h2>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead><tr><th data-en="Side">方向</th><th data-en="Price">成交价</th><th data-en="Size">数量</th><th data-en="Fee">费用</th><th data-en="P&amp;L">盈亏</th></tr></thead>
+            <tbody id="fills"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer data-en="Fictional amounts in USDC. Includes paid fees. No wallet connection or trading.">示例金额以 USDC 计，盈亏已扣已付手续费。页面不连接钱包，也不能下单。</footer>
+</main>
+</body>
+</html>
